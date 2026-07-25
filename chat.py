@@ -12,4 +12,4 @@ def enviar_mensagem(mensagens):
                 messages= mensagens,
                 stream= True
             )
-    return resposta
+    return resposta.choices[0].message.content

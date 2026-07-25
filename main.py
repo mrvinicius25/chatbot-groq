@@ -32,15 +32,7 @@ if mensagens:
             st.error("Não foi possível obter uma resposta da IA.")
     mensagem_ia = {
         "role":"assistant",
-        "content": resposta.choices[0].message.content
+        "content": resposta
     }
     st.session_state["lista_mensagens"].append(mensagem_ia)
-    print(resposta.choices[0].message.content)
-
-resposta_completa = ""
-placeholder = st.empty()
-for chunk in resposta:
-    if chunk.choices[0].delta.content or "":
-        texto = chunk.choices[0].delta.content
-        resposta_completa += texto
-        placeholder.write(resposta_completa)
+    print(resposta)
