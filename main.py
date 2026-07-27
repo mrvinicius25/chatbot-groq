@@ -27,12 +27,17 @@ if mensagens:
     st.session_state["lista_mensagens"].append(mensagem_usuario)
     try: 
         with st.spinner("Pensando..."):
-            resposta = enviar_mensagem(st.session_state["lista_mensagens"])
+            resposta_completa = ""
+            placeholder = st.empty
+            for chunk in enviar_mensagem(st.session_state["lista_mensagens"]):
+                 texto = chunk or ""
+                 resposta_completa += texto
+                 placeholder.write(resposta_completa)
     except Exception as erro:
             st.error("Não foi possível obter uma resposta da IA.")
     mensagem_ia = {
         "role":"assistant",
-        "content": resposta
+        "content": resposta_completa
     }
     st.session_state["lista_mensagens"].append(mensagem_ia)
     print(resposta)

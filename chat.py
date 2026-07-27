@@ -12,4 +12,5 @@ def enviar_mensagem(mensagens):
                 messages= mensagens,
                 stream= True
             )
-    return resposta.choices[0].message.content
+    for chunk in reposta:
+        yield chunk.choices[0].delta.content
